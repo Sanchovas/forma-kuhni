@@ -63,13 +63,24 @@ function KitchenPreview({ facade, countertop }) {
       {/* Стена */}
       <div className="absolute inset-0 bg-gradient-to-b from-[#EAE2D4] to-[#CFC4B0]" aria-hidden="true" />
 
-      {/* Верхний ярус */}
-      <div className="absolute inset-x-[6%] top-[6%] flex h-[23%] gap-[1.2%]">
-        {[0, 1, 2].map((index) => (
-          <div key={index} className={cn("relative flex-1 rounded-[3px] border border-black/[0.12] shadow-[0_4px_8px_-2px_rgba(0,0,0,0.3)]", facade.texture)}>
-            <span className="absolute bottom-[10%] left-[12%] h-[3px] w-[30%] rounded-full bg-black/35" aria-hidden="true" />
-          </div>
-        ))}
+      {/* Верхний ярус: шкафы слева и справа, вытяжка по центру */}
+      <div className="absolute inset-x-[6%] top-[6%] flex h-[23%] items-stretch gap-[1.2%]">
+        <div className={cn("relative flex-1 rounded-[3px] border border-black/[0.12] shadow-[0_4px_8px_-2px_rgba(0,0,0,0.3)]", facade.texture)}>
+          <span className="absolute bottom-[10%] left-[12%] h-[3px] w-[30%] rounded-full bg-black/35" aria-hidden="true" />
+        </div>
+
+        {/* Вытяжка */}
+        <div className="relative w-[19%] shrink-0" aria-hidden="true">
+          <span className="absolute left-1/2 top-0 h-[56%] w-[46%] -translate-x-1/2 rounded-t-[3px] border border-black/[0.18] bg-gradient-to-b from-[#C7C5BF] to-[#96948E] shadow-[0_2px_5px_-2px_rgba(0,0,0,0.35)]" />
+          <span className="absolute inset-x-0 bottom-0 h-[44%] rounded-b-[3px] border border-black/[0.2] bg-gradient-to-b from-[#DAD8D1] to-[#A5A39C] shadow-[0_4px_8px_-2px_rgba(0,0,0,0.35)]">
+            <span className="absolute inset-x-[14%] bottom-[16%] h-[16%] rounded-full bg-black/25" />
+          </span>
+        </div>
+
+        {/* Правый шкаф: увеличенный зазор до вытяжки, чтобы элементы не наезжали */}
+        <div className={cn("relative ml-[0.8%] flex-1 rounded-[3px] border border-black/[0.12] shadow-[0_4px_8px_-2px_rgba(0,0,0,0.3)]", facade.texture)}>
+          <span className="absolute bottom-[10%] left-[12%] h-[3px] w-[30%] rounded-full bg-black/35" aria-hidden="true" />
+        </div>
       </div>
 
       {/* Тень от верхних секций */}

@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
-import { Menu, Phone, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { Button } from "./ui";
 import { LogoMark } from "./LayoutIcons";
+import { TelegramIcon } from "./BrandIcons";
 import { cn } from "../lib/utils";
 
 const NAV = [
@@ -11,8 +12,8 @@ const NAV = [
   { label: "Этапы", href: "#steps" },
 ];
 
-const PHONE_DISPLAY = "+7 (495) 000-42-18";
-const PHONE_HREF = "tel:+74950004218";
+const TELEGRAM_DISPLAY = "@Sanchovaz (Демо)";
+const TELEGRAM_HREF = "https://t.me";
 
 function Logo() {
   return (
@@ -74,19 +75,23 @@ export default function Header({ onCallMeasurer }) {
 
         <div className="flex items-center gap-2">
           <a
-            href={PHONE_HREF}
+            href={TELEGRAM_HREF}
+            target="_blank"
+            rel="noopener noreferrer"
             className="hidden items-center gap-2 rounded-xl px-3 py-2 font-mono text-[13.5px] font-medium text-ink transition-colors hover:bg-sand xl:flex"
           >
-            <Phone className="h-4 w-4 text-accent" aria-hidden="true" />
-            {PHONE_DISPLAY}
+            <TelegramIcon className="h-4 w-4 text-accent" />
+            {TELEGRAM_DISPLAY}
           </a>
 
           <a
-            href={PHONE_HREF}
-            aria-label={`Позвонить ${PHONE_DISPLAY}`}
+            href={TELEGRAM_HREF}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Написать в Telegram ${TELEGRAM_DISPLAY}`}
             className="grid h-10 w-10 place-items-center rounded-xl border border-line bg-card text-ink transition-colors hover:border-ink/20 xl:hidden"
           >
-            <Phone className="h-[18px] w-[18px] text-accent" aria-hidden="true" />
+            <TelegramIcon className="h-[18px] w-[18px] text-accent" />
           </a>
 
           <Button size="sm" onClick={onCallMeasurer} className="hidden sm:inline-flex">
@@ -129,8 +134,14 @@ export default function Header({ onCallMeasurer }) {
               >
                 Вызвать замерщика
               </Button>
-              <Button variant="secondary" href={PHONE_HREF} icon={Phone}>
-                {PHONE_DISPLAY}
+              <Button
+                variant="secondary"
+                href={TELEGRAM_HREF}
+                icon={TelegramIcon}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {TELEGRAM_DISPLAY}
               </Button>
             </div>
           </div>

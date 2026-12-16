@@ -19,7 +19,7 @@ export function formatDecimal(value, digits = 1) {
   return Number(value).toFixed(digits).replace(".", ",");
 }
 
-/** Маска российского телефона: +7 (495) 000-42-18 */
+/** Маска российского телефона: +7 (999) 123-45-67 */
 export function formatPhone(input) {
   let digits = String(input ?? "").replace(/\D/g, "");
   if (digits.startsWith("8")) digits = `7${digits.slice(1)}`;

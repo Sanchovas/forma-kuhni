@@ -52,7 +52,7 @@ export default function LeadForm({ presetProject = null, submitLabel = "Отпр
       onSuccess?.({ ...values });
     } catch (error) {
       setStatus("idle");
-      setErrors({ form: "Не удалось отправить заявку. Позвоните нам: +7 (495) 000-42-18" });
+      setErrors({ form: "Не удалось отправить заявку. Напишите нам в Telegram: @Sanchovaz (Демо)" });
     }
   };
 

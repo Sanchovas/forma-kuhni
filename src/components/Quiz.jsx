@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, Check, CircleCheck, Gem, RotateCcw, Send, Sparkl
 import { HEIGHTS, LAYOUTS, LENGTH_MAX, LENGTH_MIN, QUIZ_STEP_TITLES, SEGMENTS, calculatePrice } from "../data/quiz";
 import { cn, formatDecimal, formatPrice, isValidName, isValidPhone, submitLead } from "../lib/utils";
 import { LayoutIcon } from "./LayoutIcons";
+import { TelegramIcon } from "./BrandIcons";
 import { Badge, Button, Spinner } from "./ui";
 import Reveal, { SectionHeading } from "./Reveal";
 import { Field, FormError, MessengerPicker, PhoneInput, TextInput } from "./fields";
@@ -95,7 +96,7 @@ export default function Quiz() {
       setStatus("sent");
     } catch (error) {
       setStatus("idle");
-      setErrors({ form: "Не удалось отправить. Позвоните нам: +7 (495) 000-42-18" });
+      setErrors({ form: "Не удалось отправить. Напишите нам в Telegram: @Sanchovaz (Демо)" });
     }
   };
 
@@ -107,7 +108,7 @@ export default function Quiz() {
             align="center"
             eyebrow="Калькулятор"
             title="Рассчитайте стоимость за 1 минуту"
-            subtitle="Ответьте на 3 вопроса — покажем ориентировочную вилку цены вашей кухни. Смета придёт в удобный мессенджер."
+            subtitle="Ответьте на 3 вопроса и выберите, куда прислать смету"
             className="mx-auto"
           />
         </Reveal>
@@ -145,7 +146,7 @@ export default function Quiz() {
                       {formatPrice(result.low)} — {formatPrice(result.high)}
                     </p>
                     <div className="mt-4 flex flex-wrap gap-1.5">
-                      {[result.layout.name, `${formatDecimal(length)} м`, result.height.name, result.segment.name].map((item) => (
+                      {[result.layout.name, `${formatDecimal(length)} м`, result.height.shortName, result.segment.name].map((item) => (
                         <span key={item} className="rounded-lg border border-accent/20 bg-card/70 px-2.5 py-1 font-mono text-[11.5px] text-accent-dark">
                           {item}
                         </span>
@@ -157,8 +158,14 @@ export default function Quiz() {
                     <Button variant="secondary" icon={RotateCcw} onClick={reset}>
                       Пройти расчёт заново
                     </Button>
-                    <Button variant="ghost" href="tel:+74950004218">
-                      Позвонить: +7 (495) 000-42-18
+                    <Button
+                      variant="ghost"
+                      href="https://t.me"
+                      icon={TelegramIcon}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Написать в Telegram: @Sanchovaz (Демо)
                     </Button>
                   </div>
                 </div>
@@ -276,7 +283,7 @@ export default function Quiz() {
                           {formatPrice(result.high)}
                         </p>
                         <p className="mt-2.5 text-[12.5px] leading-relaxed text-muted">
-                          Расчёт для параметров: {result.layout.name.toLowerCase()} кухня, {formatDecimal(length)} м, {result.height.name.toLowerCase()},{" "}
+                          Расчёт для параметров: {result.layout.name.toLowerCase()} кухня, {formatDecimal(length)} м, {result.height.shortName},{" "}
                           {result.segment.materials}. Точная смета — после бесплатного замера, отклонение не более 8%.
                         </p>
 

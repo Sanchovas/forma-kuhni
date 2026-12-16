@@ -28,8 +28,8 @@ export const LAYOUTS = [
 ];
 
 export const HEIGHTS = [
-  { id: "standard", name: "Стандарт 2.2 м", hint: "Традиционные верхние ярусы", coefficient: 1 },
-  { id: "ceiling", name: "В потолок 2.8 м", hint: "Антресоли, максимум хранения", coefficient: 1.12 },
+  { id: "standard", name: "Стандарт 2,2 м", shortName: "высота 2,2 м", hint: "Традиционные верхние ярусы", coefficient: 1 },
+  { id: "ceiling", name: "В потолок 2,8 м", shortName: "высота 2,8 м", hint: "Антресоли, максимум хранения", coefficient: 1.12 },
 ];
 
 export const SEGMENTS = [

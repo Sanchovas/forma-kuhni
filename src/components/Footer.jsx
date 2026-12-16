@@ -1,5 +1,6 @@
-import { Clock, Mail, MapPin, Phone, Ruler } from "lucide-react";
+import { Clock, Mail, MapPin, Ruler } from "lucide-react";
 import { LogoMark } from "./LayoutIcons";
+import { TelegramIcon } from "./BrandIcons";
 
 const NAV = [
   { label: "Каталог проектов", href: "#catalog" },
@@ -9,18 +10,18 @@ const NAV = [
 ];
 
 const CONTACTS = [
-  { icon: Phone, label: "+7 (495) 000-42-18", href: "tel:+74950004218", mono: true },
-  { icon: Mail, label: "hello@forma-kitchen.ru", href: "mailto:hello@forma-kitchen.ru" },
-  { icon: MapPin, label: "Шоурум: Москва, Дербеневская наб., 7с22" },
-  { icon: Ruler, label: "Производство: Москва, ул. Складочная, 6" },
+  { icon: TelegramIcon, label: "@Sanchovaz (Демо-контакт)", href: "https://t.me", mono: true, external: true },
+  { icon: Mail, label: "demo@example.com", href: "mailto:demo@example.com" },
+  { icon: MapPin, label: "Шоурум: Москва и МО (демо-адрес шоурума)" },
+  { icon: Ruler, label: "Производственный цех: Московская обл. (демо)" },
   { icon: Clock, label: "Ежедневно 09:00–21:00, замер по Москве и МО" },
 ];
 
 const LEGAL = [
-  ["Юридическое лицо", "ООО «ФОРМА МЕБЕЛЬ»"],
-  ["ИНН / КПП", "7712345678 / 771201001"],
-  ["ОГРН", "1147746000000"],
-  ["Юр. адрес", "127015, г. Москва, ул. Новодмитровская, 2к1"],
+  ["Юридическое лицо", "ООО «ФОРМА МЕБЕЛЬ» (Демо-проект)"],
+  ["Налоговые реквизиты", "ИНН 0000000000 / КПП 000000000"],
+  ["Регистрационный номер", "ОГРН 0000000000000"],
+  ["Юр. адрес", "Москва и МО (демо-адрес шоурума)"],
 ];
 
 export default function Footer() {
@@ -64,6 +65,8 @@ export default function Footer() {
                   {contact.href ? (
                     <a
                       href={contact.href}
+                      target={contact.external ? "_blank" : undefined}
+                      rel={contact.external ? "noopener noreferrer" : undefined}
                       className={`text-[13.5px] text-cream/85 transition-colors hover:text-accent ${contact.mono ? "font-mono" : ""}`}
                     >
                       {contact.label}
@@ -102,6 +105,15 @@ export default function Footer() {
               className="font-semibold text-accent underline-offset-4 transition hover:underline"
             >
               (@Sanchovaz)
+            </a>{" "}
+            •{" "}
+            <a
+              href="https://github.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-accent underline-offset-4 transition hover:underline"
+            >
+              GitHub: Sanchovas
             </a>
           </p>
         </div>
