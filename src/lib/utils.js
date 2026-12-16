@@ -1,0 +1,57 @@
+/** Небольшие утилиты, используемые во всём лендинге. */
+
+export function cn(...classes) {
+  return classes.filter(Boolean).join(" ");
+}
+
+/** 285000 -> "285 000 ₽" */
+export function formatPrice(value) {
+  return `${formatNumber(value)} \u20BD`;
+}
+
+/** 285000 -> "285 000" */
+export function formatNumber(value) {
+  return new Intl.NumberFormat("ru-RU").format(Math.round(Number(value) || 0));
+}
+
+/** 4.2 -> "4,2" */
+export function formatDecimal(value, digits = 1) {
+  return Number(value).toFixed(digits).replace(".", ",");
+}
+
+/** Маска российского телефона: +7 (495) 000-42-18 */
+export function formatPhone(input) {
+  let digits = String(input ?? "").replace(/\D/g, "");
+  if (digits.startsWith("8")) digits = `7${digits.slice(1)}`;
+  if (digits && !digits.startsWith("7")) digits = `7${digits}`;
+  digits = digits.slice(0, 11);
+
+  const rest = digits.slice(1);
+  if (!rest.length) return digits ? "+7" : "";
+  if (rest.length <= 3) return `+7 (${rest}`;
+  if (rest.length <= 6) return `+7 (${rest.slice(0, 3)}) ${rest.slice(3)}`;
+  if (rest.length <= 8) return `+7 (${rest.slice(0, 3)}) ${rest.slice(3, 6)}-${rest.slice(6)}`;
+  return `+7 (${rest.slice(0, 3)}) ${rest.slice(3, 6)}-${rest.slice(6, 8)}-${rest.slice(8, 10)}`;
+}
+
+export function isValidPhone(value) {
+  return String(value ?? "").replace(/\D/g, "").length === 11;
+}
+
+export function isValidName(value) {
+  return String(value ?? "").trim().length >= 2;
+}
+
+/** Плавный скролл к секции по id. */
+export function scrollToId(id) {
+  const element = document.getElementById(id);
+  if (!element) return;
+  element.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+/** Имитация отправки формы на бэкенд. */
+export function submitLead(payload) {
+  // eslint-disable-next-line no-console
+  console.info("[FORMA] Заявка отправлена:", payload);
+  return new Promise((resolve) => setTimeout(resolve, 1100));
+}
