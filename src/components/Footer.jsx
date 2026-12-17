@@ -10,18 +10,18 @@ const NAV = [
 ];
 
 const CONTACTS = [
-  { icon: TelegramIcon, label: "@Sanchovaz (Демо-контакт)", href: "https://t.me", mono: true, external: true },
-  { icon: Mail, label: "demo@example.com", href: "mailto:demo@example.com" },
-  { icon: MapPin, label: "Шоурум: Москва и МО (демо-адрес шоурума)" },
-  { icon: Ruler, label: "Производственный цех: Московская обл. (демо)" },
+  { icon: TelegramIcon, label: "@Sanchovaz", href: "https://t.me/Sanchovaz", mono: true, external: true },
+  { icon: Mail, label: "info@forma-kuhni.ru", href: "mailto:info@forma-kuhni.ru" },
+  { icon: MapPin, label: "Шоурум: г. Москва, ул. Производственная, 12, стр. 4" },
+  { icon: Ruler, label: "Производственный цех: г. Москва, ул. Производственная, 12, стр. 4" },
   { icon: Clock, label: "Ежедневно 09:00–21:00, замер по Москве и МО" },
 ];
 
 const LEGAL = [
-  ["Юридическое лицо", "ООО «ФОРМА МЕБЕЛЬ» (Демо-проект)"],
-  ["Налоговые реквизиты", "ИНН 0000000000 / КПП 000000000"],
-  ["Регистрационный номер", "ОГРН 0000000000000"],
-  ["Юр. адрес", "Москва и МО (демо-адрес шоурума)"],
+  ["Юридическое лицо", "ООО «ФОРМА МЕБЕЛЬ»"],
+  ["Налоговые реквизиты", "ИНН 7700000000 / КПП 770001001"],
+  ["Регистрационный номер", "ОГРН 1207700000000"],
+  ["Юр. адрес", "г. Москва, ул. Производственная, 12, стр. 4"],
 ];
 
 export default function Footer() {
@@ -97,26 +97,22 @@ export default function Footer() {
             © {new Date().getFullYear()} FORMA // КУХНИ. Цены на сайте не являются публичной офертой.
           </p>
           <p className="text-[12px] text-cream/50">
-            Демо-проект разработан Александром{" "}
+            Разработка сайта: Александр{" "}
             <a
-              href="https://t.me"
+              href="https://t.me/Sanchovaz"
               target="_blank"
               rel="noopener noreferrer"
               className="font-semibold text-accent underline-offset-4 transition hover:underline"
             >
               (@Sanchovaz)
-            </a>{" "}
-            •{" "}
-            <a
-              href="https://github.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-accent underline-offset-4 transition hover:underline"
-            >
-              GitHub: Sanchovas
             </a>
           </p>
         </div>
+
+        <p className="mt-4 max-w-4xl text-[12px] leading-relaxed text-cream/50">
+          Сайт является демонстрационным концептом: все указанные цены, адреса, реквизиты и контактные данные вымышлены и носят
+          исключительно ознакомительный характер. Информация не является публичной офертой.
+        </p>
       </div>
     </footer>
   );

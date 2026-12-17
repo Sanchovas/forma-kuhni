@@ -81,12 +81,12 @@ export function MessengerPicker({ value, onChange, className }) {
             aria-checked={active}
             onClick={() => onChange(messenger.id)}
             className={cn(
-              "flex items-center gap-3 rounded-xl border px-3.5 py-3 text-left transition-all duration-200 focus-visible:ring-4 focus-visible:ring-accent/20",
+              "flex min-w-0 items-center gap-2 rounded-xl border px-3 py-3 text-left transition-all duration-200 focus-visible:ring-4 focus-visible:ring-accent/20 sm:gap-3 sm:px-3.5",
               active ? messenger.ring : "border-line bg-card hover:border-ink/20"
             )}
           >
-            <messenger.Icon className={cn("h-5 w-5 shrink-0", active ? messenger.accent : "text-muted")} />
-            <span className={cn("text-[14px] font-semibold", active ? "text-ink" : "text-muted")}>{messenger.name}</span>
+            <messenger.Icon className={cn("h-[18px] w-[18px] shrink-0", active ? messenger.accent : "text-[#6B655E]")} />
+            <span className={cn("min-w-0 truncate text-[13px] font-semibold leading-none sm:text-[14px]", active ? "text-ink" : "text-muted")}>{messenger.name}</span>
             <span
               className={cn(
                 "ml-auto grid h-5 w-5 shrink-0 place-items-center rounded-full border transition",

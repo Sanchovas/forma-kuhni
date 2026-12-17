@@ -12,8 +12,8 @@ const NAV = [
   { label: "Этапы", href: "#steps" },
 ];
 
-const TELEGRAM_DISPLAY = "@Sanchovaz (Демо)";
-const TELEGRAM_HREF = "https://t.me";
+const TELEGRAM_DISPLAY = "@Sanchovaz";
+const TELEGRAM_HREF = "https://t.me/Sanchovaz";
 
 function Logo() {
   return (

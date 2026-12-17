@@ -8,15 +8,32 @@ export function TelegramIcon({ className = "h-5 w-5" }) {
   );
 }
 
-export function WhatsAppIcon({ className = "h-5 w-5" }) {
+export function MaxIcon({ className = "h-[18px] w-[18px]" }) {
   return (
-    <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden="true">
-      <path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.74.46 3.44 1.33 4.94L2 22.1l5.44-1.42c1.44.79 3.06 1.2 4.7 1.2h.01c5.44 0 9.84-4.4 9.84-9.84C21.99 6.4 17.48 2 12.04 2Zm5.72 13.9c-.24.68-1.4 1.31-1.94 1.35-.5.06-1.09.08-1.72-.1-.4-.12-.9-.28-1.56-.56-2.74-1.18-4.53-3.94-4.67-4.12-.14-.18-1.12-1.48-1.12-2.83s.7-2 .97-2.28c.26-.28.56-.34.76-.34l.54.02c.18 0 .42-.06.66.5.24.58.83 2 .9 2.14.08.14.12.31.02.49-.1.18-.14.3-.28.46l-.42.48c-.14.14-.29.3-.12.58.16.28.72 1.18 1.55 1.92 1.06.94 1.95 1.24 2.23 1.38.28.14.44.12.6-.06.16-.18.7-.8.88-1.08.18-.28.36-.23.6-.15.24.08 1.56.74 1.84.88.28.14.46.2.53.32.06.12.06.7-.19 1.38Z" />
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      aria-hidden="true"
+    >
+      <path
+        fillRule="evenodd"
+        clipRule="evenodd"
+        d="M12.5 2.5C18.2 2.5 22 6.6 22 11.8C22 17.2 17.8 21.2 12.2 21.2C10.4 21.2 8.7 20.8 7.3 20.1C6.1 20.7 4.6 21.2 3.8 21.1C3.2 21.0 3.0 20.5 3.1 19.7C3.2 18.6 3.5 17.2 3.6 16.3C2.9 14.9 2.5 13.3 2.5 11.6C2.5 6.4 6.8 2.5 12.5 2.5ZM12.6 7.2C9.1 7.2 6.5 9.2 6.5 12.2C6.5 13.6 6.6 15.1 6.9 16.2C7.0 16.7 7.4 16.9 7.8 16.7L9.3 15.7C10.2 16.3 11.3 16.6 12.5 16.6C15.4 16.6 17.6 14.6 17.6 11.9C17.6 9.3 15.6 7.2 12.6 7.2Z"
+        fill="currentColor"
+      />
     </svg>
   );
 }
 
 export const MESSENGERS = [
   { id: "telegram", name: "Telegram", Icon: TelegramIcon, accent: "text-[#2AABEE]", ring: "border-[#2AABEE]/40 bg-[#2AABEE]/10" },
-  { id: "whatsapp", name: "WhatsApp", Icon: WhatsAppIcon, accent: "text-[#25D366]", ring: "border-[#25D366]/40 bg-[#25D366]/10" },
+  { id: "max", name: "MAX", Icon: MaxIcon, accent: "text-[#5B5CE6]", ring: "border-[#5B5CE6]/40 bg-[#5B5CE6]/10" },
 ];
+
+export function getMessengerName(id) {
+  return MESSENGERS.find((messenger) => messenger.id === id)?.name ?? "Telegram";
+}

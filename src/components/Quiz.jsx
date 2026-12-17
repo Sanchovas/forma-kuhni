@@ -3,7 +3,7 @@ import { ArrowLeft, ArrowRight, Check, CircleCheck, Gem, RotateCcw, Send, Sparkl
 import { HEIGHTS, LAYOUTS, LENGTH_MAX, LENGTH_MIN, QUIZ_STEP_TITLES, SEGMENTS, calculatePrice } from "../data/quiz";
 import { cn, formatDecimal, formatPrice, isValidName, isValidPhone, submitLead } from "../lib/utils";
 import { LayoutIcon } from "./LayoutIcons";
-import { TelegramIcon } from "./BrandIcons";
+import { TelegramIcon, getMessengerName } from "./BrandIcons";
 import { Badge, Button, Spinner } from "./ui";
 import Reveal, { SectionHeading } from "./Reveal";
 import { Field, FormError, MessengerPicker, PhoneInput, TextInput } from "./fields";
@@ -96,7 +96,7 @@ export default function Quiz() {
       setStatus("sent");
     } catch (error) {
       setStatus("idle");
-      setErrors({ form: "Не удалось отправить. Напишите нам в Telegram: @Sanchovaz (Демо)" });
+      setErrors({ form: "Не удалось отправить. Напишите нам в Telegram: @Sanchovaz" });
     }
   };
 
@@ -136,7 +136,7 @@ export default function Quiz() {
                   </div>
                   <h3 className="mt-6 text-3xl">Смета сформирована и отправлена!</h3>
                   <p className="mx-auto mt-3 max-w-lg text-[15px] leading-relaxed text-muted">
-                    {name.trim() || "Друг"}, мы отправили расчёт в {messenger === "whatsapp" ? "WhatsApp" : "Telegram"} и продублируем
+                    {name.trim() || "Друг"}, мы отправили расчёт в {getMessengerName(messenger)} и продублируем
                     SMS. Дизайнер свяжется с вами в течение 15 минут, уточнит детали и забронирует подарок.
                   </p>
 
@@ -160,12 +160,12 @@ export default function Quiz() {
                     </Button>
                     <Button
                       variant="ghost"
-                      href="https://t.me"
+                      href="https://t.me/Sanchovaz"
                       icon={TelegramIcon}
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      Написать в Telegram: @Sanchovaz (Демо)
+                      Написать в Telegram: @Sanchovaz
                     </Button>
                   </div>
                 </div>

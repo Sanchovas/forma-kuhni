@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Check, CircleCheck, Send, User } from "lucide-react";
 import { Button, Spinner } from "./ui";
+import { getMessengerName } from "./BrandIcons";
 import { Field, FormError, MessengerPicker, PhoneInput, TextArea, TextInput } from "./fields";
 import { cn, isValidName, isValidPhone, submitLead } from "../lib/utils";
 
@@ -52,7 +53,7 @@ export default function LeadForm({ presetProject = null, submitLabel = "Отпр
       onSuccess?.({ ...values });
     } catch (error) {
       setStatus("idle");
-      setErrors({ form: "Не удалось отправить заявку. Напишите нам в Telegram: @Sanchovaz (Демо)" });
+      setErrors({ form: "Не удалось отправить заявку. Напишите нам в Telegram: @Sanchovaz" });
     }
   };
 
@@ -78,7 +79,7 @@ export default function LeadForm({ presetProject = null, submitLabel = "Отпр
           {[
             ["Имя", values.name.trim() || "—"],
             ["Телефон", values.phone],
-            ["Ответить в", values.messenger === "whatsapp" ? "WhatsApp" : "Telegram"],
+            ["Ответить в", getMessengerName(values.messenger)],
           ].map(([label, value]) => (
             <div key={label} className="flex items-center justify-between gap-4 text-[13px]">
               <dt className="text-muted">{label}</dt>

@@ -37,9 +37,9 @@ const BENEFITS = [
 ];
 
 const CONTACTS = [
-  { icon: MapPin, label: "Шоурум", value: "Москва и МО (демо-адрес шоурума)" },
-  { icon: Ruler, label: "Производство", value: "Производственный цех: Московская обл. (демо)" },
-  { icon: Mail, label: "Почта", value: "demo@example.com" },
+  { icon: MapPin, label: "Шоурум", value: "г. Москва, ул. Производственная, 12, стр. 4" },
+  { icon: Ruler, label: "Производство", value: "г. Москва, ул. Производственная, 12, стр. 4" },
+  { icon: Mail, label: "Почта", value: "info@forma-kuhni.ru" },
 ];
 
 export default function Process() {
