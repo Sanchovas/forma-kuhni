@@ -1,6 +1,5 @@
-import { Clock, Mail, MapPin, Ruler } from "lucide-react";
+import { Clock, Mail, MapPin, Phone, Ruler } from "lucide-react";
 import { LogoMark } from "./LayoutIcons";
-import { TelegramIcon } from "./BrandIcons";
 
 const NAV = [
   { label: "Каталог проектов", href: "#catalog" },
@@ -10,7 +9,7 @@ const NAV = [
 ];
 
 const CONTACTS = [
-  { icon: TelegramIcon, label: "@Sanchovaz", href: "https://t.me/Sanchovaz", mono: true, external: true },
+  { icon: Phone, label: "+7 (495) 000-00-00", mono: true },
   { icon: Mail, label: "info@forma-kuhni.ru", href: "mailto:info@forma-kuhni.ru" },
   { icon: MapPin, label: "Шоурум: г. Москва, ул. Производственная, 12, стр. 4" },
   { icon: Ruler, label: "Производственный цех: г. Москва, ул. Производственная, 12, стр. 4" },
@@ -72,7 +71,7 @@ export default function Footer() {
                       {contact.label}
                     </a>
                   ) : (
-                    <span className="text-[13px] leading-snug text-cream/70">{contact.label}</span>
+                    <span className={`text-[13px] leading-snug text-cream/70 ${contact.mono ? "font-mono" : ""}`}>{contact.label}</span>
                   )}
                 </li>
               ))}

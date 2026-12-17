@@ -1,9 +1,9 @@
 import { useMemo, useState } from "react";
-import { ArrowLeft, ArrowRight, Check, CircleCheck, Gem, RotateCcw, Send, Sparkles, User } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, CircleCheck, Gem, Mail, RotateCcw, Send, Sparkles, User } from "lucide-react";
 import { HEIGHTS, LAYOUTS, LENGTH_MAX, LENGTH_MIN, QUIZ_STEP_TITLES, SEGMENTS, calculatePrice } from "../data/quiz";
 import { cn, formatDecimal, formatPrice, isValidName, isValidPhone, submitLead } from "../lib/utils";
 import { LayoutIcon } from "./LayoutIcons";
-import { TelegramIcon, getMessengerName } from "./BrandIcons";
+import { getMessengerName } from "./BrandIcons";
 import { Badge, Button, Spinner } from "./ui";
 import Reveal, { SectionHeading } from "./Reveal";
 import { Field, FormError, MessengerPicker, PhoneInput, TextInput } from "./fields";
@@ -96,7 +96,7 @@ export default function Quiz() {
       setStatus("sent");
     } catch (error) {
       setStatus("idle");
-      setErrors({ form: "Не удалось отправить. Напишите нам в Telegram: @Sanchovaz" });
+      setErrors({ form: "Не удалось отправить. Напишите нам: info@forma-kuhni.ru" });
     }
   };
 
@@ -160,12 +160,10 @@ export default function Quiz() {
                     </Button>
                     <Button
                       variant="ghost"
-                      href="https://t.me/Sanchovaz"
-                      icon={TelegramIcon}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      href="mailto:info@forma-kuhni.ru"
+                      icon={Mail}
                     >
-                      Написать в Telegram: @Sanchovaz
+                      Написать: info@forma-kuhni.ru
                     </Button>
                   </div>
                 </div>

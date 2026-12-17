@@ -53,7 +53,7 @@ export default function LeadForm({ presetProject = null, submitLabel = "Отпр
       onSuccess?.({ ...values });
     } catch (error) {
       setStatus("idle");
-      setErrors({ form: "Не удалось отправить заявку. Напишите нам в Telegram: @Sanchovaz" });
+      setErrors({ form: "Не удалось отправить заявку. Напишите нам: info@forma-kuhni.ru" });
     }
   };
 

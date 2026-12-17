@@ -22,7 +22,7 @@ export const LAYOUTS = [
   {
     id: "island",
     name: "С островом",
-    hint: "Барная зона и место под техникой",
+    hint: "Барная зона и место под технику",
     coefficient: 1.22,
   },
 ];

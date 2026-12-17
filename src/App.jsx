@@ -6,6 +6,7 @@ import Configurator from "./components/Configurator";
 import Quiz from "./components/Quiz";
 import Advantages from "./components/Advantages";
 import Process from "./components/Process";
+import PortfolioBanner from "./components/PortfolioBanner";
 import Footer from "./components/Footer";
 import LeadModal from "./components/LeadModal";
 import ProjectModal from "./components/ProjectModal";
@@ -53,6 +54,8 @@ export default function App() {
         <Advantages />
         <Process />
       </main>
+
+      <PortfolioBanner />
 
       <Footer />
 

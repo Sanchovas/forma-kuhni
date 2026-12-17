@@ -1,8 +1,7 @@
 import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, Phone, X } from "lucide-react";
 import { Button } from "./ui";
 import { LogoMark } from "./LayoutIcons";
-import { TelegramIcon } from "./BrandIcons";
 import { cn } from "../lib/utils";
 
 const NAV = [
@@ -12,8 +11,7 @@ const NAV = [
   { label: "Этапы", href: "#steps" },
 ];
 
-const TELEGRAM_DISPLAY = "@Sanchovaz";
-const TELEGRAM_HREF = "https://t.me/Sanchovaz";
+const BRAND_PHONE = "+7 (495) 000-00-00";
 
 function Logo() {
   return (
@@ -74,24 +72,20 @@ export default function Header({ onCallMeasurer }) {
         </nav>
 
         <div className="flex shrink-0 items-center gap-2">
-          <a
-            href={TELEGRAM_HREF}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden items-center gap-2 rounded-xl px-3 py-2 font-mono text-[13.5px] font-medium text-ink transition-colors hover:bg-sand xl:flex"
+          <span
+            title="Демонстрационный номер бренда"
+            className="hidden cursor-default items-center gap-2 rounded-xl px-3 py-2 font-mono text-[13.5px] font-medium text-ink xl:flex"
           >
-            <TelegramIcon className="h-4 w-4 text-accent" />
-            {TELEGRAM_DISPLAY}
-          </a>
+            <Phone className="h-4 w-4 text-accent" aria-hidden="true" />
+            {BRAND_PHONE}
+          </span>
 
           <a
-            href={TELEGRAM_HREF}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`Написать в Telegram ${TELEGRAM_DISPLAY}`}
+            href="#contacts"
+            aria-label={`Контакты FORMA // КУХНИ: ${BRAND_PHONE}`}
             className="grid h-10 w-10 place-items-center rounded-xl border border-line bg-card text-ink transition-colors hover:border-ink/20 xl:hidden"
           >
-            <TelegramIcon className="h-[18px] w-[18px] text-accent" />
+            <Phone className="h-[18px] w-[18px] text-accent" aria-hidden="true" />
           </a>
 
           {/* На мобильных кнопка скрыта из верхней панели — она остаётся в бургер-меню. */}
@@ -139,12 +133,11 @@ export default function Header({ onCallMeasurer }) {
               </Button>
               <Button
                 variant="secondary"
-                href={TELEGRAM_HREF}
-                icon={TelegramIcon}
-                target="_blank"
-                rel="noopener noreferrer"
+                href="#contacts"
+                icon={Phone}
+                onClick={() => setMenuOpen(false)}
               >
-                {TELEGRAM_DISPLAY}
+                {BRAND_PHONE}
               </Button>
             </div>
           </div>
