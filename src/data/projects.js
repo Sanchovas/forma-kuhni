@@ -11,7 +11,7 @@ const rawProjects = [
     layout: "Прямая",
     length: "4,2 м",
     duration: "14 рабочих дней",
-    image: `${import.meta.env.BASE_URL}images/kitchen-1.jpg`,
+    image: `${import.meta.env.BASE_URL}images/kitchen-1.webp`,
     materials: {
       facades: "МДФ, эмаль матовая, влагостойкая",
       countertop: "Кварцевый агломерат, 20 мм",
@@ -38,7 +38,7 @@ const rawProjects = [
     layout: "Угловая",
     length: "5,6 м",
     duration: "18 рабочих дней",
-    image: `${import.meta.env.BASE_URL}images/kitchen-2.jpg`,
+    image: `${import.meta.env.BASE_URL}images/kitchen-2.webp`,
     materials: {
       facades: "МДФ, эмаль с фрезеровкой «рамка»",
       countertop: "Керамогранит 6 мм по подложке",
@@ -65,7 +65,7 @@ const rawProjects = [
     layout: "П-образная",
     length: "6,1 м",
     duration: "21 рабочий день",
-    image: `${import.meta.env.BASE_URL}images/kitchen-3.jpg`,
+    image: `${import.meta.env.BASE_URL}images/kitchen-3.webp`,
     materials: {
       facades: "Fenix NTM супермат + HPL-вставки",
       countertop: "Тёмный сланец HPL, 12 мм",
@@ -92,7 +92,7 @@ const rawProjects = [
     layout: "С островом",
     length: "6,8 м",
     duration: "24 рабочих дня",
-    image: `${import.meta.env.BASE_URL}images/kitchen-4.jpg`,
+    image: `${import.meta.env.BASE_URL}images/kitchen-4.webp`,
     materials: {
       facades: "Натуральный шпон дуба, лак",
       countertop: "Кварцевый агломерат, 20 мм",
@@ -119,7 +119,7 @@ const rawProjects = [
     layout: "Прямая",
     length: "3,6 м",
     duration: "16 рабочих дней",
-    image: `${import.meta.env.BASE_URL}images/kitchen-5.jpg`,
+    image: `${import.meta.env.BASE_URL}images/kitchen-5.webp`,
     materials: {
       facades: "МДФ, эмаль, филёнка «неоклассика»",
       countertop: "Кварц светлый, 20 мм",
@@ -146,7 +146,7 @@ const rawProjects = [
     layout: "Угловая",
     length: "4,9 м",
     duration: "14 рабочих дней",
-    image: `${import.meta.env.BASE_URL}images/kitchen-6.jpg`,
+    image: `${import.meta.env.BASE_URL}images/kitchen-6.webp`,
     materials: {
       facades: "ЛДСП Egger, кромка МДФ",
       countertop: "HPL тёмная, 38 мм",
