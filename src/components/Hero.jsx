@@ -8,7 +8,7 @@ const FACTS = [
   { icon: Timer, title: "3D-проект", note: "за 24 часа" },
 ];
 
-const HERO_IMAGE = "https://images.unsplash.com/photo-1556909212-d5b604d0c90d?auto=format&fit=crop&w=1200&q=80";
+const HERO_IMAGE = `${import.meta.env.BASE_URL}images/hero-kitchen.jpg`;
 
 export default function Hero() {
   return (

@@ -11,7 +11,7 @@ const rawProjects = [
     layout: "Прямая",
     length: "4,2 м",
     duration: "14 рабочих дней",
-    image: "https://images.unsplash.com/photo-1600585152220-90363fe7e115?auto=format&fit=crop&w=1200&q=80",
+    image: `${import.meta.env.BASE_URL}images/kitchen-1.jpg`,
     materials: {
       facades: "МДФ, эмаль матовая, влагостойкая",
       countertop: "Кварцевый агломерат, 20 мм",
@@ -38,7 +38,7 @@ const rawProjects = [
     layout: "Угловая",
     length: "5,6 м",
     duration: "18 рабочих дней",
-    image: "https://images.unsplash.com/photo-1588854337221-4cf9fa96059c?auto=format&fit=crop&w=1200&q=80",
+    image: `${import.meta.env.BASE_URL}images/kitchen-2.jpg`,
     materials: {
       facades: "МДФ, эмаль с фрезеровкой «рамка»",
       countertop: "Керамогранит 6 мм по подложке",
@@ -65,7 +65,7 @@ const rawProjects = [
     layout: "П-образная",
     length: "6,1 м",
     duration: "21 рабочий день",
-    image: "https://images.unsplash.com/photo-1622372738946-62e02505feb3?auto=format&fit=crop&w=1200&q=80",
+    image: `${import.meta.env.BASE_URL}images/kitchen-3.jpg`,
     materials: {
       facades: "Fenix NTM супермат + HPL-вставки",
       countertop: "Тёмный сланец HPL, 12 мм",
@@ -92,7 +92,7 @@ const rawProjects = [
     layout: "С островом",
     length: "6,8 м",
     duration: "24 рабочих дня",
-    image: "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1200&q=80",
+    image: `${import.meta.env.BASE_URL}images/kitchen-4.jpg`,
     materials: {
       facades: "Натуральный шпон дуба, лак",
       countertop: "Кварцевый агломерат, 20 мм",
@@ -119,7 +119,7 @@ const rawProjects = [
     layout: "Прямая",
     length: "3,6 м",
     duration: "16 рабочих дней",
-    image: "https://images.unsplash.com/photo-1565538810643-b5bdb714032a?auto=format&fit=crop&w=1200&q=80",
+    image: `${import.meta.env.BASE_URL}images/kitchen-5.jpg`,
     materials: {
       facades: "МДФ, эмаль, филёнка «неоклассика»",
       countertop: "Кварц светлый, 20 мм",
@@ -146,7 +146,7 @@ const rawProjects = [
     layout: "Угловая",
     length: "4,9 м",
     duration: "14 рабочих дней",
-    image: "https://images.unsplash.com/photo-1571843439991-dd2b8e051966?auto=format&fit=crop&w=1200&q=80",
+    image: `${import.meta.env.BASE_URL}images/kitchen-6.jpg`,
     materials: {
       facades: "ЛДСП Egger, кромка МДФ",
       countertop: "HPL тёмная, 38 мм",

@@ -17,10 +17,10 @@ const TELEGRAM_HREF = "https://t.me";
 
 function Logo() {
   return (
-    <a href="#top" className="flex items-center gap-3 rounded-2xl" aria-label="FORMA // КУХНИ — на главную">
+    <a href="#top" className="flex shrink-0 items-center gap-3 rounded-2xl" aria-label="FORMA // КУХНИ — на главную">
       <LogoMark className="h-10 w-10 shrink-0" />
-      <span className="flex flex-col justify-center">
-        <span className="text-[15.5px] font-extrabold leading-none tracking-tight text-ink">
+      <span className="flex min-w-0 flex-col justify-center">
+        <span className="whitespace-nowrap text-[15.5px] font-extrabold leading-none tracking-tight text-ink">
           FORMA <span className="text-accent">//</span> КУХНИ
         </span>
         <span className="mt-1 hidden text-[10.5px] font-medium leading-none text-muted sm:block">
@@ -58,7 +58,7 @@ export default function Header({ onCallMeasurer }) {
         scrolled ? "border-line bg-cream/88 shadow-[0_10px_30px_-24px_rgba(35,33,30,0.35)] backdrop-blur-xl" : "border-transparent bg-cream/70 backdrop-blur-md"
       )}
     >
-      <div className="mx-auto flex h-[70px] max-w-[1240px] items-center justify-between gap-4 px-4 sm:px-6 lg:h-[76px] lg:px-8">
+      <div className="mx-auto flex h-[70px] max-w-[1240px] items-center justify-between gap-2 px-4 sm:gap-4 sm:px-6 lg:h-[76px] lg:px-8">
         <Logo />
 
         <nav aria-label="Основная навигация" className="hidden items-center gap-1 lg:flex">
@@ -73,7 +73,7 @@ export default function Header({ onCallMeasurer }) {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
           <a
             href={TELEGRAM_HREF}
             target="_blank"
@@ -94,9 +94,12 @@ export default function Header({ onCallMeasurer }) {
             <TelegramIcon className="h-[18px] w-[18px] text-accent" />
           </a>
 
-          <Button size="sm" onClick={onCallMeasurer} className="hidden sm:inline-flex">
-            Вызвать замерщика
-          </Button>
+          {/* На мобильных кнопка скрыта из верхней панели — она остаётся в бургер-меню. */}
+          <div className="hidden sm:inline-flex">
+            <Button size="sm" onClick={onCallMeasurer}>
+              Вызвать замерщика
+            </Button>
+          </div>
 
           <button
             type="button"
