@@ -19,7 +19,7 @@ const projectWord = (count) => {
 
 function ProjectCard({ project, onOpen }) {
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-card shadow-soft transition-all duration-300 hover:-translate-y-1.5 hover:border-ink/15 hover:shadow-lift">
+    <article className="group relative flex h-full flex-1 flex-col overflow-hidden rounded-3xl border border-line bg-card shadow-soft transition-all duration-300 hover:-translate-y-1.5 hover:border-ink/15 hover:shadow-lift">
       <button
         type="button"
         onClick={() => onOpen(project)}
@@ -187,7 +187,7 @@ export default function Catalog({ onOpenProject }) {
               <Reveal
                 key={project.id}
                 delay={Math.min(index * 60, 240)}
-                className={cn("h-full w-[85vw] shrink-0 snap-start md:w-auto", hiddenOnDesktop && "md:hidden")}
+                className={cn("flex w-[85vw] shrink-0 snap-start flex-col md:w-auto", hiddenOnDesktop && "md:hidden")}
               >
                 <ProjectCard project={project} onOpen={onOpenProject} />
               </Reveal>
