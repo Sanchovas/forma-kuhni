@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Check, CircleCheck, Send, User } from "lucide-react";
 import { Button, Spinner } from "./ui";
-import { getMessengerName } from "./BrandIcons";
+import { getContactNote, getMessengerName } from "./BrandIcons";
 import { Field, FormError, MessengerPicker, PhoneInput, TextArea, TextInput } from "./fields";
 import { cn, isValidName, isValidPhone, submitLead } from "../lib/utils";
 
@@ -72,14 +72,17 @@ export default function LeadForm({ presetProject = null, submitLabel = "Отпр
         <h3 className="mt-5 text-2xl">Заявка принята!</h3>
         <p className="mx-auto mt-3 max-w-md text-[15px] leading-relaxed text-muted">
           Спасибо, {values.name.trim() || "друг"}! Дизайнер FORMA свяжется с вами в течение 15 минут в рабочее время и уточнит
-          детали. Ответ придёт в мессенджер, который вы выбрали.
+          детали.{" "}
+          {values.messenger === "phone"
+            ? "Мы перезвоним на указанный вами номер."
+            : "Ответ придёт в мессенджер, который вы выбрали."}
         </p>
 
         <dl className="mx-auto mt-6 max-w-md space-y-2 rounded-2xl border border-line bg-sand/70 p-4 text-left">
           {[
             ["Имя", values.name.trim() || "—"],
             ["Телефон", values.phone],
-            ["Ответить в", getMessengerName(values.messenger)],
+            ["Способ связи", getMessengerName(values.messenger)],
           ].map(([label, value]) => (
             <div key={label} className="flex items-center justify-between gap-4 text-[13px]">
               <dt className="text-muted">{label}</dt>
@@ -129,7 +132,7 @@ export default function LeadForm({ presetProject = null, submitLabel = "Отпр
         </Field>
       </div>
 
-      <Field label="Куда удобнее ответить">
+      <Field label="Как удобнее получить ответ">
         <MessengerPicker value={values.messenger} onChange={update("messenger")} />
       </Field>
 
@@ -155,8 +158,7 @@ export default function LeadForm({ presetProject = null, submitLabel = "Отпр
       </Button>
 
       <p className="text-center text-[11.5px] leading-relaxed text-muted">
-        Нажимая кнопку, вы соглашаетесь с политикой обработки персональных данных. Не звоним без спроса и не передаём номер третьим
-        лицам.
+        Нажимая кнопку, вы соглашаетесь с политикой обработки персональных данных. {getContactNote(values.messenger)}.
       </p>
     </form>
   );

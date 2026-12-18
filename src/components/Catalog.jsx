@@ -1,8 +1,9 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowRight, Clock } from "lucide-react";
 import { PROJECT_FILTERS, PROJECTS } from "../data/projects";
 import { cn, formatPrice } from "../lib/utils";
 import Reveal, { SectionHeading } from "./Reveal";
+import { Button } from "./ui";
 
 const MATERIAL_ROWS = [
   ["Фасады", "facades"],
@@ -10,9 +11,15 @@ const MATERIAL_ROWS = [
   ["Фурнитура", "hardware"],
 ];
 
+const projectWord = (count) => {
+  if (count % 10 === 1 && count % 100 !== 11) return "проект";
+  if ([2, 3, 4].includes(count % 10) && ![12, 13, 14].includes(count % 100)) return "проекта";
+  return "проектов";
+};
+
 function ProjectCard({ project, onOpen }) {
   return (
-    <article className="group relative flex flex-col overflow-hidden rounded-3xl border border-line bg-card shadow-soft transition-all duration-300 hover:-translate-y-1.5 hover:border-ink/15 hover:shadow-lift">
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-card shadow-soft transition-all duration-300 hover:-translate-y-1.5 hover:border-ink/15 hover:shadow-lift">
       <button
         type="button"
         onClick={() => onOpen(project)}
@@ -75,11 +82,48 @@ function ProjectCard({ project, onOpen }) {
 
 export default function Catalog({ onOpenProject }) {
   const [filter, setFilter] = useState(PROJECT_FILTERS[0]);
+  const [expanded, setExpanded] = useState(false);
+  const [activeSlide, setActiveSlide] = useState(0);
+  const trackRef = useRef(null);
 
   const projects = useMemo(
     () => (filter === PROJECT_FILTERS[0] ? PROJECTS : PROJECTS.filter((project) => project.style === filter)),
     [filter]
   );
+
+  useEffect(() => {
+    setExpanded(false);
+    setActiveSlide(0);
+    if (trackRef.current) trackRef.current.scrollLeft = 0;
+  }, [filter]);
+
+  const handleScroll = () => {
+    const track = trackRef.current;
+    if (!track || !track.children.length) return;
+    const first = track.children[0];
+    const styles = window.getComputedStyle(track);
+    const gap = parseFloat(styles.columnGap || styles.gap) || 0;
+    const step = first.getBoundingClientRect().width + gap;
+    if (!step) return;
+    const index = Math.round(track.scrollLeft / step);
+    setActiveSlide(Math.max(0, Math.min(projects.length - 1, index)));
+  };
+
+  const goToSlide = (index) => {
+    const track = trackRef.current;
+    if (!track) return;
+    const clamped = Math.max(0, Math.min(projects.length - 1, index));
+    const target = track.children[clamped];
+    if (!target) return;
+    const trackRect = track.getBoundingClientRect();
+    const targetRect = target.getBoundingClientRect();
+    const paddingLeft = parseFloat(window.getComputedStyle(track).paddingLeft) || 0;
+    const left = track.scrollLeft + targetRect.left - trackRect.left - paddingLeft;
+    track.scrollTo({ left, behavior: "smooth" });
+    setActiveSlide(clamped);
+  };
+
+  const hiddenCount = Math.max(0, projects.length - 3);
 
   return (
     <section id="catalog" className="border-y border-line bg-sand">
@@ -95,7 +139,7 @@ export default function Catalog({ onOpenProject }) {
 
           <Reveal delay={80} className="shrink-0">
             <p className="text-[13px] text-muted">
-              Показано <span className="font-mono font-semibold text-ink">{projects.length}</span> из{" "}
+              Найдено <span className="font-mono font-semibold text-ink">{projects.length}</span> из{" "}
               <span className="font-mono font-semibold text-ink">{PROJECTS.length}</span> проектов
             </p>
           </Reveal>
@@ -130,13 +174,61 @@ export default function Catalog({ onOpenProject }) {
           </div>
         </Reveal>
 
-        <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {projects.map((project, index) => (
-            <Reveal key={project.id} delay={Math.min(index * 60, 240)}>
-              <ProjectCard project={project} onOpen={onOpenProject} />
-            </Reveal>
-          ))}
+        <div
+          ref={trackRef}
+          onScroll={handleScroll}
+          className="no-scrollbar -mx-4 mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-4 px-4 pb-2 md:mx-0 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:px-0 md:pb-0 md:snap-none"
+        >
+          {projects.map((project, index) => {
+            const hiddenOnDesktop = !expanded && index >= 3;
+            return (
+              <Reveal
+                key={project.id}
+                delay={Math.min(index * 60, 240)}
+                className={cn("h-full w-[85vw] shrink-0 snap-start md:w-auto", hiddenOnDesktop && "md:hidden")}
+              >
+                <ProjectCard project={project} onOpen={onOpenProject} />
+              </Reveal>
+            );
+          })}
         </div>
+
+        <div className="mt-4 flex items-center justify-between gap-3 md:hidden">
+          <button
+            type="button"
+            onClick={() => goToSlide(activeSlide - 1)}
+            disabled={activeSlide === 0}
+            aria-label="Предыдущий проект"
+            className="grid h-9 w-9 place-items-center rounded-full border border-line bg-card text-[16px] leading-none text-ink transition hover:border-ink/25 disabled:cursor-not-allowed disabled:opacity-35 focus-visible:ring-4 focus-visible:ring-accent/20"
+          >
+            ←
+          </button>
+          <p className="font-mono text-[12px] text-muted" aria-live="polite">
+            <span className="font-semibold text-ink">{activeSlide + 1}</span> / {projects.length}
+          </p>
+          <button
+            type="button"
+            onClick={() => goToSlide(activeSlide + 1)}
+            disabled={activeSlide >= projects.length - 1}
+            aria-label="Следующий проект"
+            className="grid h-9 w-9 place-items-center rounded-full border border-line bg-card text-[16px] leading-none text-ink transition hover:border-ink/25 disabled:cursor-not-allowed disabled:opacity-35 focus-visible:ring-4 focus-visible:ring-accent/20"
+          >
+            →
+          </button>
+        </div>
+
+        {hiddenCount > 0 ? (
+          <div className="mt-8 hidden justify-center md:flex">
+            <Button
+              variant="secondary"
+              size="md"
+              onClick={() => setExpanded((prev) => !prev)}
+              aria-expanded={expanded}
+            >
+              {expanded ? "Свернуть до 3" : `Показать ещё ${hiddenCount} ${projectWord(hiddenCount)}`}
+            </Button>
+          </div>
+        ) : null}
 
         <Reveal delay={100}>
           <p className="mt-8 text-[13px] leading-relaxed text-muted">

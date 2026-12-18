@@ -67,10 +67,10 @@ export function PhoneInput({ value, onChange, error, autoFocus, ...rest }) {
   );
 }
 
-/** Выбор мессенджера для ответа. */
+/** Единый выбор способа связи для всех форм заявки. */
 export function MessengerPicker({ value, onChange, className }) {
   return (
-    <div className={cn("grid grid-cols-2 gap-2.5", className)} role="radiogroup" aria-label="Куда удобнее ответить">
+    <div className={cn("grid grid-cols-3 gap-2 sm:gap-2.5", className)} role="radiogroup" aria-label="Способ связи">
       {MESSENGERS.map((messenger) => {
         const active = value === messenger.id;
         return (
@@ -81,15 +81,22 @@ export function MessengerPicker({ value, onChange, className }) {
             aria-checked={active}
             onClick={() => onChange(messenger.id)}
             className={cn(
-              "flex min-w-0 items-center gap-2 rounded-xl border px-3 py-3 text-left transition-all duration-200 focus-visible:ring-4 focus-visible:ring-accent/20 sm:gap-3 sm:px-3.5",
+              "flex min-w-0 flex-col items-center justify-center gap-1.5 rounded-xl border px-1.5 py-2.5 text-center transition-all duration-200 focus-visible:ring-4 focus-visible:ring-accent/20 sm:flex-row sm:justify-start sm:gap-2.5 sm:px-3 sm:py-3 sm:text-left",
               active ? messenger.ring : "border-line bg-card hover:border-ink/20"
             )}
           >
             <messenger.Icon className={cn("h-[18px] w-[18px] shrink-0", active ? messenger.accent : "text-[#6B655E]")} />
-            <span className={cn("min-w-0 truncate text-[13px] font-semibold leading-none sm:text-[14px]", active ? "text-ink" : "text-muted")}>{messenger.name}</span>
             <span
               className={cn(
-                "ml-auto grid h-5 w-5 shrink-0 place-items-center rounded-full border transition",
+                "min-w-0 text-[11px] font-semibold leading-[1.15] sm:flex-1 sm:truncate sm:text-[13px] sm:leading-none",
+                active ? "text-ink" : "text-muted"
+              )}
+            >
+              {messenger.name}
+            </span>
+            <span
+              className={cn(
+                "hidden h-5 w-5 shrink-0 place-items-center rounded-full border transition sm:grid",
                 active ? "border-accent bg-accent text-white" : "border-line"
               )}
             >

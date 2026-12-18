@@ -1,5 +1,7 @@
 /** Простые бренд-иконки мессенджеров (в lucide бренд-иконок нет). */
 
+import { Phone } from "lucide-react";
+
 export function TelegramIcon({ className = "h-5 w-5" }) {
   return (
     <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden="true">
@@ -32,8 +34,15 @@ export function MaxIcon({ className = "h-[18px] w-[18px]" }) {
 export const MESSENGERS = [
   { id: "telegram", name: "Telegram", Icon: TelegramIcon, accent: "text-[#2AABEE]", ring: "border-[#2AABEE]/40 bg-[#2AABEE]/10" },
   { id: "max", name: "MAX", Icon: MaxIcon, accent: "text-[#5B5CE6]", ring: "border-[#5B5CE6]/40 bg-[#5B5CE6]/10" },
+  { id: "phone", name: "По телефону", Icon: Phone, accent: "text-accent", ring: "border-accent/40 bg-accent-soft" },
 ];
 
 export function getMessengerName(id) {
   return MESSENGERS.find((messenger) => messenger.id === id)?.name ?? "Telegram";
+}
+
+export function getContactNote(id) {
+  return id === "phone"
+    ? "Мы перезвоним один раз для согласования замера и не передадим номер третьим лицам"
+    : "Мы напишем в мессенджер без спама и не передадим номер третьим лицам";
 }

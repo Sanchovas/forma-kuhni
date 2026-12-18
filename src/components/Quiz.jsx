@@ -3,7 +3,7 @@ import { ArrowLeft, ArrowRight, Check, CircleCheck, Gem, Mail, RotateCcw, Send, 
 import { HEIGHTS, LAYOUTS, LENGTH_MAX, LENGTH_MIN, QUIZ_STEP_TITLES, SEGMENTS, calculatePrice } from "../data/quiz";
 import { cn, formatDecimal, formatPrice, isValidName, isValidPhone, submitLead } from "../lib/utils";
 import { LayoutIcon } from "./LayoutIcons";
-import { getMessengerName } from "./BrandIcons";
+import { getContactNote, getMessengerName } from "./BrandIcons";
 import { Badge, Button, Spinner } from "./ui";
 import Reveal, { SectionHeading } from "./Reveal";
 import { Field, FormError, MessengerPicker, PhoneInput, TextInput } from "./fields";
@@ -121,7 +121,13 @@ export default function Quiz() {
                 <p className="text-[12px] font-bold uppercase tracking-[0.14em] text-accent">
                   {status === "sent" ? "Готово" : `Шаг ${step + 1} из 4`}
                 </p>
-                <p className="text-[13px] font-semibold text-ink">{status === "sent" ? "Смета отправлена" : QUIZ_STEP_TITLES[step]}</p>
+                <p className="text-[13px] font-semibold text-ink">
+                  {status === "sent"
+                    ? messenger === "phone"
+                      ? "Смета сформирована"
+                      : "Смета отправлена"
+                    : QUIZ_STEP_TITLES[step]}
+                </p>
               </div>
               <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-line">
                 <div className="h-full rounded-full bg-accent transition-all duration-500 ease-out" style={{ width: `${progress}%` }} />
@@ -134,10 +140,14 @@ export default function Quiz() {
                   <div className="mx-auto grid h-20 w-20 place-items-center rounded-full bg-accent-soft">
                     <CircleCheck className="h-10 w-10 text-accent" strokeWidth={2} />
                   </div>
-                  <h3 className="mt-6 text-3xl">Смета сформирована и отправлена!</h3>
+                  <h3 className="mt-6 text-3xl">
+                    {messenger === "phone" ? "Смета сформирована!" : "Смета сформирована и отправлена!"}
+                  </h3>
                   <p className="mx-auto mt-3 max-w-lg text-[15px] leading-relaxed text-muted">
-                    {name.trim() || "Друг"}, мы отправили расчёт в {getMessengerName(messenger)} и продублируем
-                    SMS. Дизайнер свяжется с вами в течение 15 минут, уточнит детали и забронирует подарок.
+                    {name.trim() || "Друг"},{" "}
+                    {messenger === "phone"
+                      ? "дизайнер перезвонит на указанный номер в течение 15 минут, уточнит детали и забронирует подарок."
+                      : `мы отправили расчёт в ${getMessengerName(messenger)} и продублируем SMS. Дизайнер свяжется с вами в течение 15 минут, уточнит детали и забронирует подарок.`}
                   </p>
 
                   <div className="mx-auto mt-6 max-w-lg rounded-2xl border border-accent/25 bg-accent-soft p-5 text-left">
@@ -308,7 +318,7 @@ export default function Quiz() {
                       </div>
 
                       <div className="mt-5 space-y-4">
-                        <Field label="Куда отправить смету">
+                        <Field label="Как удобнее получить смету">
                           <MessengerPicker value={messenger} onChange={setMessenger} />
                         </Field>
 
@@ -349,13 +359,15 @@ export default function Quiz() {
                             <>
                               <Spinner /> Формируем смету…
                             </>
+                          ) : messenger === "phone" ? (
+                            "Получить смету по телефону"
                           ) : (
                             "Получить смету в мессенджер"
                           )}
                         </Button>
 
                         <p className="text-center text-[11.5px] leading-relaxed text-muted">
-                          Без спама и навязчивых звонков. Перезвоним один раз, чтобы согласовать время замера.
+                          {getContactNote(messenger)}.
                         </p>
                       </div>
                     </div>
