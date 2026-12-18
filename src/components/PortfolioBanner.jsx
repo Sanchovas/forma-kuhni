@@ -8,9 +8,9 @@ const PORTFOLIO_URL = "https://t.me/Sanchovaz";
 export default function PortfolioBanner() {
   return (
     <section className="bg-cream">
-      <div className="mx-auto max-w-[1240px] px-4 pb-12 pt-2 sm:px-6 sm:pb-16 lg:px-8">
+      <div className="mx-auto max-w-[1240px] px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
         <Reveal>
-          <div className="relative overflow-hidden rounded-3xl bg-ink px-5 py-6 text-cream shadow-lift sm:px-7 sm:py-7 lg:px-9">
+          <div className="relative overflow-hidden rounded-2xl bg-ink px-5 py-6 text-cream shadow-lift sm:px-7 sm:py-7 lg:px-9">
             <div
               className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-accent/25 blur-3xl"
               aria-hidden="true"
@@ -22,7 +22,7 @@ export default function PortfolioBanner() {
 
             <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between sm:gap-8">
               <div className="flex items-start gap-4">
-                <span className="hidden h-11 w-11 shrink-0 place-items-center rounded-2xl border border-cream/15 bg-cream/5 text-accent sm:grid">
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl border border-cream/15 bg-cream/5 text-accent">
                   <Code2 className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <div className="max-w-2xl">

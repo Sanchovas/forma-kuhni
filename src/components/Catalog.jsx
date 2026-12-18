@@ -57,24 +57,26 @@ function ProjectCard({ project, onOpen }) {
           ))}
         </dl>
 
-        <div className="mt-auto flex items-end justify-between gap-3 border-t border-line pt-4">
-          <div>
-            <p className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-muted">Срок</p>
-            <p className="mt-0.5 flex items-center gap-1.5 font-mono text-[12.5px] font-medium text-ink">
-              <Clock className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
-              {project.duration}
-            </p>
+        <div className="mt-auto">
+          <div className="flex items-end justify-between gap-3 border-t border-line pt-4">
+            <div>
+              <p className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-muted">Срок</p>
+              <p className="mt-0.5 flex items-center gap-1.5 font-mono text-[12.5px] font-medium text-ink">
+                <Clock className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+                {project.duration}
+              </p>
+            </div>
+            <div className="text-right">
+              <p className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-muted">Под ключ</p>
+              <p className="mt-0.5 font-mono text-[19px] font-bold leading-none text-accent">{formatPrice(project.price)}</p>
+            </div>
           </div>
-          <div className="text-right">
-            <p className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-muted">Под ключ</p>
-            <p className="mt-0.5 font-mono text-[19px] font-bold leading-none text-accent">{formatPrice(project.price)}</p>
-          </div>
-        </div>
 
-        <span className="mt-4 inline-flex items-center gap-1.5 text-[13px] font-semibold text-accent transition-all group-hover:gap-2.5">
-          Смотреть смету
-          <ArrowRight className="h-4 w-4" aria-hidden="true" />
-        </span>
+          <span className="mt-4 inline-flex items-center gap-1.5 text-[13px] font-semibold text-accent transition-all group-hover:gap-2.5">
+            Смотреть смету
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </span>
+        </div>
       </div>
     </article>
   );
@@ -177,7 +179,7 @@ export default function Catalog({ onOpenProject }) {
         <div
           ref={trackRef}
           onScroll={handleScroll}
-          className="no-scrollbar -mx-4 mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-4 px-4 pb-2 md:mx-0 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:px-0 md:pb-0 md:snap-none"
+          className="no-scrollbar -mx-4 mt-6 flex items-stretch snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-4 px-4 pb-2 md:mx-0 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:px-0 md:pb-0 md:snap-none"
         >
           {projects.map((project, index) => {
             const hiddenOnDesktop = !expanded && index >= 3;
